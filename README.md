@@ -4,6 +4,8 @@ A shared look for calm dashboards: design tokens, base CSS, components, a light/
 theme, small figures (sparkline, split bar, stat tile) and a token check. Framework-free; runs in Nuxt as well
 as in plain JavaScript without a bundler. Design rules: [PRINCIPLES.md](PRINCIPLES.md).
 
+See every component live: [example page](https://codingsteve01.github.io/design-ember/example/).
+
 ## Install
 
 The package `@codingsteve01/ember` is public on npmjs and needs neither a registry setting nor a token:

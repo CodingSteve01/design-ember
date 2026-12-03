@@ -13,6 +13,8 @@ export interface FlyoutMenu {
   items: FlyoutItem[];
   /** Shown when `items` is empty (loading, none yet); without it an empty menu does not open. */
   empty?: string;
+  /** What a screen reader hears after an alert count; default 'needs action'. */
+  alertText?: string;
 }
 export function flyoutPlacement(options: {
   anchor: { top: number };

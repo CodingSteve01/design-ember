@@ -475,3 +475,22 @@ test('a redraw without the focused target moves the focus to the first sub view,
   assert.equal(doc.activeElement, first);
   assert.equal(flyout.anchor, first, 'the flyout stays open with its note');
 });
+
+test('a menu in another language names the alert in its own words', () => {
+  const html = flyoutHtml({
+    title: 'Section A',
+    alertText: 'needs a hand',
+    items: [
+      {
+        label: 'Inbox',
+        href: '#/inbox',
+        count: 3,
+        alert: true,
+        children: [{ items: [{ label: 'Folder 1', href: '#/f1', count: 2, alert: true }] }],
+      },
+    ],
+  });
+  assert.match(html, /aria-label="Inbox: 3, needs a hand"/);
+  assert.match(html, /aria-label="Folder 1: 2, needs a hand"/);
+  assert.doesNotMatch(html, /needs action/);
+});
