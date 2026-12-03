@@ -1,0 +1,20 @@
+/* ----- Page ----- */
+.page {
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: var(--gap-lg);
+  display: grid;
+  gap: var(--gap-lg);
+}
+
+.page-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--gap-md);
+  flex-wrap: wrap;
+}
+
+.page-head p {
+  margin: 0;
+  color: var(--text-muted);
+}

@@ -1,0 +1,133 @@
+/* Sub views of a main item, floating beside the navigation folded to a rail of icons (js/nav-flyout.js).
+   Fixed over the content, so the layout does not move; an overlay, hence the shadow. Shown as a popover (top layer),
+   so inset and margin undo the browser's centring of popovers. */
+.nav-flyout {
+  position: fixed;
+  inset: auto;
+  z-index: var(--z-overlay);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 180px;
+  max-width: 280px;
+  max-height: calc(100vh - 2 * var(--gap-sm));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Arrow keys scroll a focused sub view into view below the sticky title, not under it. */
+  scroll-padding-top: calc(var(--fs-xs) * var(--lh) + 3 * var(--gap-xs));
+  padding: var(--gap-xs);
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+.nav-flyout[hidden] {
+  display: none;
+}
+
+/* Many sub views scroll inside the flyout; the main item's name stays on top, flush with the frame. */
+.nav-flyout-title {
+  position: sticky;
+  top: calc(-1 * var(--gap-xs));
+  z-index: var(--z-sticky);
+  margin: calc(-1 * var(--gap-xs)) calc(-1 * var(--gap-xs)) 0;
+  padding: var(--gap-sm) calc(var(--gap-sm) + var(--gap-xs)) var(--gap-xs);
+  background: var(--bg-elev);
+  color: var(--text-light);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-flyout .nav-flyout-item {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  padding: 7px var(--gap-sm);
+  border-radius: var(--r-sm);
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+  font-weight: 400;
+  line-height: var(--lh-tight);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+/* A long label ends in an ellipsis; the full one is the link's tooltip. */
+.nav-flyout-label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Parts of a sub view (third level), indented beneath it with a hairline, in groups whose names are no stops. */
+.nav-flyout-sub {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin: 2px 0 var(--gap-xs) var(--gap-sm);
+  padding-left: var(--gap-xs);
+  border-left: 1px solid var(--border);
+}
+
+.nav-flyout-group {
+  padding: var(--gap-xs) var(--gap-sm) 2px;
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+  white-space: nowrap;
+}
+
+.nav-flyout .nav-flyout-item.is-sub {
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+.nav-flyout-empty {
+  margin: 0;
+  padding: 7px var(--gap-sm);
+  color: var(--text-light);
+  font-size: var(--fs-sm);
+}
+
+.nav-flyout .nav-flyout-item:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.nav-flyout .nav-flyout-item[aria-current='page'] {
+  background: var(--bg-active);
+  color: var(--text);
+}
+
+.nav-flyout .nav-flyout-item:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+}
+
+/* Count of a sub view, as in the unfolded navigation: grey, red only where it waits for action. */
+.nav-flyout-count {
+  margin-left: auto;
+  min-width: 16px;
+  padding: 0 var(--gap-xs);
+  border-radius: var(--r-pill);
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 16px;
+  text-align: center;
+}
+
+.nav-flyout-count.is-alert {
+  background: var(--error-dim);
+  color: var(--error);
+}

@@ -1,0 +1,165 @@
+/* ==========================================================================
+   Ember design tokens. The only file with literal colours, sizes and fonts.
+   Dark ("Ember", warm graphite) is the default; light ("Parchment") follows the OS
+   preference, and [data-theme] on <html> overrides both (js/theme.js).
+   The two light blocks must stay identical: CSS cannot share a declaration block between
+   a media query and a selector. test/tokens.test.mjs holds them together.
+   ========================================================================== */
+:root {
+  /* Colours (dark) */
+  --bg: #1a1918;
+  --bg-card: #252422;
+  --bg-elev: #2a2927;
+  --bg-hover: #2e2d2a;
+  --bg-active: #383632;
+  --border: #33312d;
+  --border-strong: #423f3a;
+  --text: #ece9e2;
+  --text-muted: #a29e94;
+  --text-light: #76726a;
+  --accent: #d97757;
+  --accent-hover: #e48d70;
+  --accent-dim: rgba(217, 119, 87, 0.14);
+  --on-accent: #ffffff;
+  --error: #e5615a;
+  --error-dim: rgba(229, 97, 90, 0.14);
+  --warning: #dca54a;
+  --warning-dim: rgba(220, 165, 74, 0.14);
+  --success: #5db67c;
+  --success-dim: rgba(93, 182, 124, 0.14);
+  --info: #5b9cf2;
+  --info-dim: rgba(91, 156, 242, 0.14);
+  --d1: #d97757;
+  --d2: #6f9fd8;
+  --d3: #cfa64e;
+  --d4: #5fb3a1;
+  --d5: #a58bd6;
+  --d6: #7d796f;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.45);
+
+  /* Layout */
+  --topbar-height: 56px;
+  --content-max: 1280px;
+  --chart-h: 260px;
+  --chart-h-sm: 180px;
+
+  /* Radii: controls 8, cards 12 */
+  --r-sm: 6px;
+  --r: 8px;
+  --r-card: 12px;
+  --r-pill: 999px;
+
+  /* Spacing (4-based) */
+  --gap-xs: 4px;
+  --gap-sm: 8px;
+  --gap: 12px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 32px;
+
+  /* Typography: system fonts only, nothing is fetched from a third party */
+  --fs-2xs: 11px;
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 14px;
+  --fs-lg: 16px;
+  --fs-xl: 18px;
+  --fs-2xl: 22px;
+  --fs-3xl: 28px;
+  --lh: 1.5;
+  --lh-tight: 1.25;
+  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Iowan Old Style', 'Charter', 'Sitka Text', Cambria, Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Monaco, Consolas, monospace;
+
+  /* Motion */
+  --t-fast: 0.08s;
+  --t: 0.14s;
+  --t-slow: 0.22s;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Derived */
+  --ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+  /* Layers: sticky table heads, the sticky top bar, overlays (menus, flyouts, dialogs). */
+  --z-sticky: 2;
+  --z-topbar: 30;
+  --z-overlay: 40;
+  --sk-base: var(--bg-hover);
+  --sk-sheen: var(--bg-active);
+
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #faf9f5;
+    --bg-card: #ffffff;
+    --bg-elev: #ffffff;
+    --bg-hover: #f2f0e9;
+    --bg-active: #e9e6dc;
+    --border: #e7e4da;
+    --border-strong: #d7d3c6;
+    --text: #1f1e1b;
+    --text-muted: #6b675e;
+    --text-light: #9a968b;
+    --accent: #c6613f;
+    --accent-hover: #ad5232;
+    --accent-dim: rgba(198, 97, 63, 0.1);
+    --on-accent: #ffffff;
+    --error: #c9372c;
+    --error-dim: rgba(201, 55, 44, 0.08);
+    --warning: #b7791f;
+    --warning-dim: rgba(183, 121, 31, 0.1);
+    --success: #2f8a57;
+    --success-dim: rgba(47, 138, 87, 0.08);
+    --info: #2f6fd6;
+    --info-dim: rgba(47, 111, 214, 0.08);
+    --d1: #c6613f;
+    --d2: #3d78c2;
+    --d3: #a87f22;
+    --d4: #2f8f7d;
+    --d5: #7d62b8;
+    --d6: #a09b8f;
+    --shadow-sm: 0 1px 2px rgba(31, 30, 27, 0.04);
+    --shadow: 0 4px 14px rgba(31, 30, 27, 0.06);
+    --shadow-lg: 0 16px 36px rgba(31, 30, 27, 0.1);
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #faf9f5;
+  --bg-card: #ffffff;
+  --bg-elev: #ffffff;
+  --bg-hover: #f2f0e9;
+  --bg-active: #e9e6dc;
+  --border: #e7e4da;
+  --border-strong: #d7d3c6;
+  --text: #1f1e1b;
+  --text-muted: #6b675e;
+  --text-light: #9a968b;
+  --accent: #c6613f;
+  --accent-hover: #ad5232;
+  --accent-dim: rgba(198, 97, 63, 0.1);
+  --on-accent: #ffffff;
+  --error: #c9372c;
+  --error-dim: rgba(201, 55, 44, 0.08);
+  --warning: #b7791f;
+  --warning-dim: rgba(183, 121, 31, 0.1);
+  --success: #2f8a57;
+  --success-dim: rgba(47, 138, 87, 0.08);
+  --info: #2f6fd6;
+  --info-dim: rgba(47, 111, 214, 0.08);
+  --d1: #c6613f;
+  --d2: #3d78c2;
+  --d3: #a87f22;
+  --d4: #2f8f7d;
+  --d5: #7d62b8;
+  --d6: #a09b8f;
+  --shadow-sm: 0 1px 2px rgba(31, 30, 27, 0.04);
+  --shadow: 0 4px 14px rgba(31, 30, 27, 0.06);
+  --shadow-lg: 0 16px 36px rgba(31, 30, 27, 0.1);
+  color-scheme: light;
+}

@@ -1,0 +1,4 @@
+/* Ember in one import: tokens, base, components. */
+@import url('./tokens.css');
+@import url('./base.css');
+@import url('./components.css');

@@ -1,0 +1,50 @@
+/* ----- Badges (caps) and chips (sentence case) ----- */
+.badge {
+  display: inline-block;
+  padding: 1px var(--gap-sm);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  background: var(--bg-active);
+  color: var(--text-muted);
+}
+
+.badge-error {
+  background: var(--error-dim);
+  color: var(--error);
+}
+
+.badge-warning {
+  background: var(--warning-dim);
+  color: var(--warning);
+}
+
+.badge-success {
+  background: var(--success-dim);
+  color: var(--success);
+}
+
+.badge-info {
+  background: var(--info-dim);
+  color: var(--info);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  height: 26px;
+  padding: 0 var(--gap);
+  border: 1px solid var(--border);
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  background: var(--bg-card);
+}
+
+.chip.is-active {
+  background: var(--bg-active);
+  color: var(--text);
+}

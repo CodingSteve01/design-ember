@@ -1,0 +1,75 @@
+/* ----- Top bar: back button and brand left, filters in the middle, sync, status and theme toggle right.
+   It stays in view: sticky below --topbar-top (js/sticky-offsets.js), above everything else that sticks. ----- */
+.topbar {
+  position: sticky;
+  top: var(--topbar-top, 0px);
+  z-index: var(--z-topbar);
+  display: flex;
+  align-items: center;
+  gap: var(--gap-md);
+  height: var(--topbar-height);
+  padding: 0 var(--gap-lg);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+  font-weight: 500;
+  color: var(--text);
+  text-decoration: none;
+}
+
+/* The one accent dot of the brand. */
+.topbar-brand::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.topbar-spacer {
+  flex: 1;
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+}
+
+.topbar-status {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  color: var(--text-muted);
+  font-size: var(--fs-xs);
+}
+
+/* Status dot: grey when idle, accent while syncing, red only when something needs action. */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-light);
+}
+
+.status-dot.is-busy {
+  background: var(--accent);
+  animation: ember-pulse 1.2s var(--ease) infinite;
+}
+
+.status-dot.is-error {
+  background: var(--error);
+}
+
+@keyframes ember-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

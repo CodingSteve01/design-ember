@@ -1,0 +1,27 @@
+/* ----- Breadcrumbs (js/crumbs.js): above the page title on every drill-down page ----- */
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--gap-sm);
+  margin: 0 0 var(--gap-sm);
+  font-size: var(--fs-xs);
+}
+
+.breadcrumbs .crumb {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.breadcrumbs .crumb:hover {
+  color: var(--accent);
+}
+
+.breadcrumbs .crumb.current {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.breadcrumbs .crumb-sep {
+  color: var(--text-light);
+}

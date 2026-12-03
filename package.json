@@ -1,0 +1,90 @@
+{
+  "name": "@codingsteve01/ember",
+  "version": "1.6.0",
+  "description": "Ember: design tokens, base CSS, components, theme toggle and chart theme for calm dashboards",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CodingSteve01/design-ember.git"
+  },
+  "publishConfig": {
+    "registry": "https://registry.npmjs.org",
+    "access": "public"
+  },
+  "files": [
+    "css",
+    "js",
+    "bin",
+    "LICENSE",
+    "PRINCIPLES.md"
+  ],
+  "exports": {
+    "./ember.css": "./css/ember.css",
+    "./css/*": "./css/*",
+    "./theme": {
+      "types": "./js/theme.d.ts",
+      "default": "./js/theme.js"
+    },
+    "./theme-color": {
+      "types": "./js/theme-color.d.ts",
+      "default": "./js/theme-color.js"
+    },
+    "./chart-theme": {
+      "types": "./js/chart-theme.d.ts",
+      "default": "./js/chart-theme.js"
+    },
+    "./viz": {
+      "types": "./js/viz.d.ts",
+      "default": "./js/viz.js"
+    },
+    "./back-nav": {
+      "types": "./js/back-nav.d.ts",
+      "default": "./js/back-nav.js"
+    },
+    "./crumbs": {
+      "types": "./js/crumbs.d.ts",
+      "default": "./js/crumbs.js"
+    },
+    "./nav-flyout": {
+      "types": "./js/nav-flyout.d.ts",
+      "default": "./js/nav-flyout.js"
+    },
+    "./sticky-offsets": {
+      "types": "./js/sticky-offsets.d.ts",
+      "default": "./js/sticky-offsets.js"
+    },
+    "./check-tokens": {
+      "types": "./bin/check-tokens.d.mts",
+      "default": "./bin/check-tokens.mjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "ember-check-tokens": "bin/check-tokens.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs'",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "private": "node scripts/check-private.mjs",
+    "prepare": "lefthook install || true"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "@semantic-release/commit-analyzer": "^13.0.1",
+    "@semantic-release/github": "^12.0.11",
+    "@semantic-release/npm": "^13.2.0",
+    "@semantic-release/release-notes-generator": "^14.1.1",
+    "lefthook": "^2.2.4",
+    "prettier": "^3.10.1",
+    "semantic-release": "^25.0.9"
+  },
+  "allowScripts": {
+    "lefthook": true
+  }
+}

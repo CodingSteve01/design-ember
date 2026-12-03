@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ember</title>
+    <link rel="stylesheet" href="../css/ember.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="topbar-back" id="back" type="button" title="Back to the previous page" aria-label="Back" hidden>
+        <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" /></svg>
+      </button>
+      <a class="topbar-brand" href="#/">Ember</a>
+      <div class="topbar-spacer"></div>
+      <div class="topbar-actions">
+        <select class="select" aria-label="Period">
+          <option>Last 7 days</option>
+          <option>Last 30 days</option>
+        </select>
+        <button class="btn" id="sync" type="button">Sync</button>
+        <span class="topbar-status"><span class="status-dot" id="dot"></span><span id="status">Up to date</span></span>
+        <button class="btn btn-icon" id="theme" type="button" aria-label="Light or dark">◐</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <div id="crumbs"></div>
+      <div class="page-head">
+        <h1 id="title">Overview</h1>
+        <p>Example page with all components.</p>
+      </div>
+
+      <div class="grid" id="tiles"></div>
+
+      <section class="card">
+        <div class="card-head">
+          <h3>Distribution</h3>
+          <span class="chip is-active">This week</span>
+        </div>
+        <div id="split"></div>
+      </section>
+
+      <section class="card">
+        <h3>Entries</h3>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Status</th>
+                <th class="num">Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Import</td>
+                <td><span class="badge badge-success">ok</span></td>
+                <td class="num">1,204</td>
+              </tr>
+              <tr>
+                <td>Reconciliation</td>
+                <td><span class="badge badge-warning">slow</span></td>
+                <td class="num">87</td>
+              </tr>
+              <tr>
+                <td>Export</td>
+                <td><span class="badge badge-error">Error</span></td>
+                <td class="num">3</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Navigation as a rail</h3>
+        <p>When collapsed only icons remain; a main item opens its sub views in a flyout beside it.</p>
+        <nav
+          id="rail"
+          aria-label="Example navigation"
+          style="display: flex; flex-direction: column; gap: var(--gap-xs); width: 48px"
+        >
+          <a class="nav-item btn btn-icon" href="#/section-a" title="Section A" aria-label="Section A">A</a>
+          <a class="nav-item btn btn-icon" href="#/section-b" title="Section B" aria-label="Section B">B</a>
+        </nav>
+      </section>
+
+      <section class="card">
+        <h3>Form</h3>
+        <label class="field">Title <input class="input" value="Note" /></label>
+        <label class="field">Text <textarea class="input" rows="2"></textarea></label>
+        <p class="field-error">The title is missing.</p>
+        <div>
+          <button class="btn btn-primary" type="button">Save</button>
+          <button class="btn" type="button">Cancel</button>
+        </div>
+      </section>
+
+      <div class="card">
+        <div class="skeleton" style="height: 1em; width: 60%"></div>
+        <p class="empty">No entries yet.</p>
+      </div>
+    </main>
+
+    <script type="module">
+      import { initBackNav } from '../js/back-nav.js';
+      import { initNavFlyout } from '../js/nav-flyout.js';
+      import { initStickyOffsets } from '../js/sticky-offsets.js';
+      import { crumbs } from '../js/crumbs.js';
+      import { initThemeToggle } from '../js/theme.js';
+      import { dataTone, splitBar, statTile } from '../js/viz.js';
+
+      initThemeToggle(document.getElementById('theme'));
+      const SUBVIEWS = {
+        '#/section-a': [
+          'Section A',
+          [
+            ['Items', '#/section-a'],
+            ['Groups', '#/groups'],
+            ['Archive', '#/archive'],
+          ],
+        ],
+        '#/section-b': [
+          'Section B',
+          [
+            ['Items', '#/section-b'],
+            ['Settings', '#/settings'],
+          ],
+        ],
+      };
+      initNavFlyout({
+        nav: document.getElementById('rail'),
+        active: () => true,
+        menu: item => {
+          const [title, subs] = SUBVIEWS[item.getAttribute('href')] ?? [];
+          if (!title) return null;
+          const items = subs.map(([label, href]) => ({ label, href, current: href === location.hash }));
+          // Third level: the archive lists its parts in groups. Section B has nothing yet: the flyout says so.
+          if (title === 'Section A')
+            items[2].children = [
+              { label: 'Recent', items: [{ label: 'Folder 1', href: '#/archive?folder=1', count: 3 }] },
+              {
+                label: 'Flagged',
+                items: [{ label: 'Folder 2', href: '#/archive?folder=2', count: 2, alert: true }],
+              },
+            ];
+          return title === 'Section B' ? { title, items: [], empty: 'Nothing here yet' } : { title, items };
+        },
+      });
+      initStickyOffsets({ topbar: document.querySelector('.topbar') });
+      initBackNav({ button: document.getElementById('back'), navigation: document.querySelector('.topbar-brand') });
+      // Drill-down demo: a tile leads to a detail page with breadcrumbs; the back button returns exactly here.
+      const showRoute = () => {
+        const detail = location.hash.startsWith('#/detail/');
+        const name = decodeURIComponent(location.hash.slice('#/detail/'.length));
+        document.getElementById('crumbs').innerHTML = detail ? crumbs([['Overview', '#/'], [name]]) : '';
+        document.getElementById('title').textContent = detail ? name : 'Overview';
+      };
+      addEventListener('hashchange', showRoute);
+      showRoute();
+      const n = v => v.toLocaleString('en-GB');
+      document.getElementById('tiles').innerHTML = [
+        statTile({
+          label: 'Done',
+          values: [12, 15, 11, 18, 21],
+          format: n,
+          href: '#/detail/Done',
+          tone: dataTone(0),
+        }),
+        statTile({
+          label: 'In progress',
+          values: [5, 7, 6, 6, 8],
+          format: n,
+          href: '#/detail/In%20progress',
+          tone: dataTone(1),
+        }),
+        statTile({
+          label: 'Errors',
+          values: [0, 1, 0, 2, 5],
+          format: n,
+          href: '#/detail/Errors',
+          tone: dataTone(2),
+          alert: true,
+        }),
+      ].join('');
+      document.getElementById('split').innerHTML = splitBar([
+        { label: 'Done', value: 21, tone: dataTone(0), href: '#' },
+        { label: 'In progress', value: 8, tone: dataTone(1) },
+        { label: 'Open', value: 13, tone: dataTone(5) },
+      ]);
+      document.getElementById('sync').addEventListener('click', () => {
+        const dot = document.getElementById('dot');
+        dot.classList.add('is-busy');
+        document.getElementById('status').textContent = 'Syncing …';
+        setTimeout(() => {
+          dot.classList.remove('is-busy');
+          document.getElementById('status').textContent = 'Up to date';
+        }, 1200);
+      });
+    </script>
+  </body>
+</html>

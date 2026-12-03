@@ -1,0 +1,9 @@
+/* ----- Charts: one height, the canvas fills it ----- */
+.chart-box {
+  position: relative;
+  height: var(--chart-h);
+}
+
+.chart-box.sm {
+  height: var(--chart-h-sm);
+}

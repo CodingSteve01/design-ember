@@ -1,0 +1,60 @@
+/* ----- Controls ----- */
+.btn,
+.input,
+.select {
+  font: inherit;
+  font-size: var(--fs-sm);
+  height: 32px;
+  padding: 0 var(--gap);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  background: var(--bg-card);
+  color: var(--text);
+  transition:
+    background var(--t) var(--ease),
+    border-color var(--t) var(--ease);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--bg-hover);
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-icon {
+  width: 32px;
+  justify-content: center;
+  padding: 0;
+}
+
+textarea.input {
+  height: auto;
+  padding: var(--gap-sm) var(--gap);
+}
+
+.field {
+  display: grid;
+  gap: var(--gap-xs);
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.field-error {
+  color: var(--error);
+  font-size: var(--fs-xs);
+}

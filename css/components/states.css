@@ -1,0 +1,20 @@
+/* ----- Empty and loading states ----- */
+.empty {
+  padding: var(--gap-xl) var(--gap-md);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.skeleton {
+  border-radius: var(--r);
+  background: linear-gradient(90deg, var(--sk-base) 25%, var(--sk-sheen) 50%, var(--sk-base) 75%);
+  background-size: 200% 100%;
+  animation: ember-sheen 1.4s linear infinite;
+  min-height: 1em;
+}
+
+@keyframes ember-sheen {
+  to {
+    background-position: -200% 0;
+  }
+}

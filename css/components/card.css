@@ -1,0 +1,22 @@
+/* ----- Cards: hairline, 12 px radius, no shadow ----- */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  padding: var(--gap-md);
+  display: grid;
+  gap: var(--gap);
+}
+
+.card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--gap);
+}
+
+.grid {
+  display: grid;
+  gap: var(--gap-md);
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+}

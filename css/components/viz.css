@@ -1,0 +1,56 @@
+/* ----- Sparkline and split bar (js/viz.js) ----- */
+.sparkline {
+  display: block;
+  overflow: visible;
+}
+
+.sparkline-line {
+  fill: none;
+  stroke: var(--spark, var(--d1));
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.sparkline-area {
+  fill: var(--spark, var(--d1));
+  opacity: 0.12;
+}
+
+.sparkline-dot {
+  fill: var(--spark, var(--d1));
+}
+
+.split {
+  display: grid;
+  gap: var(--gap-sm);
+}
+
+.split-bar {
+  display: flex;
+  height: 8px;
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  background: var(--bg-hover);
+}
+
+.split-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-xs) var(--gap-md);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+}
+
+.split-key {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-xs);
+  color: inherit;
+  text-decoration: none;
+}
+
+.split-key i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}

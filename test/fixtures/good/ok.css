@@ -1,0 +1,2 @@
+/* #fff in a comment is fine */
+.a { color: var(--text); font-size: var(--fs-sm); }

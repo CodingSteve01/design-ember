@@ -1,0 +1,14 @@
+pre-commit:
+  jobs:
+    - name: prettier
+      glob: '*.{js,mjs,css,json,yml,html}'
+      run: npx --no-install prettier --write {staged_files}
+      stage_fixed: true
+    - name: private words
+      run: node scripts/check-private.mjs --staged
+commit-msg:
+  jobs:
+    - name: commitlint
+      run: npx --no-install commitlint --edit {1}
+    - name: private words
+      run: node scripts/check-private.mjs --message {1}

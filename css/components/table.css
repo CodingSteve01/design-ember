@@ -1,0 +1,41 @@
+/* ----- Tables ----- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+}
+
+.table th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--text-muted);
+  padding: var(--gap-sm) var(--gap);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: var(--sticky-top, 0px); /* just below the top bar */
+  z-index: var(--z-sticky);
+  background: var(--bg-card);
+}
+
+.table td {
+  padding: var(--gap-sm) var(--gap);
+  border-bottom: 1px solid var(--border);
+}
+
+.table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+/* A wrapper that scrolls sideways is its own sticky frame: there the head sticks at its top, not below the bar. */
+.table-wrap .table th {
+  top: 0;
+}

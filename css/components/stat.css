@@ -1,0 +1,36 @@
+/* ----- Stat tile: a number with its course and its usual value; the whole tile is a link ----- */
+.stat {
+  display: grid;
+  gap: var(--gap-xs);
+  padding: var(--gap-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-card);
+  color: inherit;
+  text-decoration: none;
+}
+
+a.stat:hover {
+  border-color: var(--border-strong);
+}
+
+.stat-label {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: var(--fs-3xl);
+  font-weight: 500;
+  line-height: var(--lh-tight);
+}
+
+.stat-usual {
+  font-size: var(--fs-xs);
+  color: var(--text-light);
+}
+
+/* Red means act: only a tile that needs attention turns red. */
+.stat.is-alert .stat-value {
+  color: var(--error);
+}
