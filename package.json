@@ -9,7 +9,6 @@
     "url": "git+https://github.com/CodingSteve01/design-ember.git"
   },
   "publishConfig": {
-    "registry": "https://registry.npmjs.org",
     "access": "public"
   },
   "files": [

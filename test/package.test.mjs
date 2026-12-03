@@ -26,8 +26,10 @@ test('the package is MIT licensed and ships its licence text', () => {
   assert.match(readFileSync(new URL('../LICENSE', import.meta.url), 'utf8'), /^MIT License\n\nCopyright \(c\) 2026 \S/);
 });
 
-test('the package publishes publicly to npmjs', () => {
-  assert.deepEqual(pkg.publishConfig, { registry: 'https://registry.npmjs.org', access: 'public' });
+test('the package publishes publicly to the default registry, which trusted publishing requires', () => {
+  // semantic-release's npm plugin tries OIDC only when the registry equals its own default exactly
+  // (https://registry.npmjs.org/ with the slash), so publishConfig names no registry at all.
+  assert.deepEqual(pkg.publishConfig, { access: 'public' });
 });
 
 test('releases are cut by semantic-release from main, with the four plugins, and publish publicly', async () => {
