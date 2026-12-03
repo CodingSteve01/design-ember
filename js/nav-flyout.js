@@ -19,29 +19,29 @@ const countHtml = (n, alert) =>
     ? `<span class="nav-flyout-count${alert ? ' is-alert' : ''}" aria-hidden="true">${n > 99 ? '99+' : n}</span>`
     : '';
 // With a count, the link names it in words: the colour alone does not reach a screen reader.
-const countLabel = (label, n, alert) =>
-  n > 0 ? ` aria-label="${esc(`${label}: ${n}${alert ? ', needs action' : ''}`)}"` : '';
+const countLabel = (label, n, alert, alertText) =>
+  n > 0 ? ` aria-label="${esc(`${label}: ${n}${alert ? `, ${alertText}` : ''}`)}"` : '';
 
 // Every link is out of the tab order: Tab walks the main items, the arrow keys walk the sub views. The full label is
 // the tooltip, since a long one ends in an ellipsis.
-const linkHtml = (i, sub = false) => {
+const linkHtml = (i, alertText, sub = false) => {
   const n = Number(i.count) || 0;
   const current = i.current ? ' aria-current="page"' : '';
   return (
     `<a class="nav-flyout-item${sub ? ' is-sub' : ''}" href="${esc(i.href)}" tabindex="-1" title="${esc(i.label)}"` +
-    `${current}${countLabel(i.label, n, i.alert)}><span class="nav-flyout-label">${esc(i.label)}</span>` +
+    `${current}${countLabel(i.label, n, i.alert, alertText)}><span class="nav-flyout-label">${esc(i.label)}</span>` +
     `${countHtml(n, i.alert)}</a>`
   );
 };
 
 // The parts of a sub view (third level), indented beneath it in named groups; a group name is no stop.
-const partsHtml = groups =>
+const partsHtml = (groups, alertText) =>
   groups?.length
     ? `<div class="nav-flyout-sub">${groups
         .map(
           g =>
             (g.label ? `<div class="nav-flyout-group">${esc(g.label)}</div>` : '') +
-            g.items.map(i => linkHtml(i, true)).join(''),
+            g.items.map(i => linkHtml(i, alertText, true)).join(''),
         )
         .join('')}</div>`
     : '';
@@ -50,10 +50,11 @@ const partsHtml = groups =>
  * Inner HTML of the flyout: the main item's name, then one link per sub view, the shown one marked as current. A sub
  * view may carry a count (grey, red with `alert` where it waits for action), as it does in the unfolded navigation,
  * and its own parts (`children: [{ label, items }]`). With nothing to list, `empty` says why (loading, none yet).
+ * `alertText` is what a screen reader hears after an alert count, in the product's language.
  */
-export function flyoutHtml({ title, items, empty }) {
+export function flyoutHtml({ title, items, empty, alertText = 'needs action' }) {
   const body = items.length
-    ? items.map(i => linkHtml(i) + partsHtml(i.children)).join('')
+    ? items.map(i => linkHtml(i, alertText) + partsHtml(i.children, alertText)).join('')
     : empty
       ? `<p class="nav-flyout-empty">${esc(empty)}</p>`
       : '';
