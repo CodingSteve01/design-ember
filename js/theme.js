@@ -15,14 +15,16 @@ export function applyTheme(theme, doc = document) {
 
 /**
  * Wires a toggle button. `onChange(theme)` runs after every switch, for whatever paints resolved colours
- * (charts: call applyChartTheme and redraw). The button gets aria-pressed and a label for the next state.
+ * (charts: call applyChartTheme and redraw). The button gets aria-pressed and a label for the next state, in English
+ * unless it carries its own words as data-label-dark and data-label-light.
  */
 export function initThemeToggle(button, onChange = () => {}, doc = document, win = window) {
   const sync = () => {
     const theme = effectiveTheme(doc, win);
     if (button) {
       button.setAttribute('aria-pressed', String(theme === 'dark'));
-      button.title = theme === 'light' ? 'Dunkel anzeigen' : 'Hell anzeigen';
+      const { labelDark = 'Show dark', labelLight = 'Show light' } = button.dataset;
+      button.title = theme === 'light' ? labelDark : labelLight;
       button.dataset.theme = theme;
     }
     onChange(theme);

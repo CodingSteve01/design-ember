@@ -47,6 +47,19 @@ test('the toggle switches, reports and gives way to an OS change', () => {
   assert.deepEqual(seen, ['dark', 'light', 'dark']);
 });
 
+test('the toggle names the next state in English unless the button brings its own words', () => {
+  const plain = fakeButton();
+  initThemeToggle(plain, () => {}, fakeDocument(), fakeWindow(false));
+  assert.equal(plain.title, 'Show light');
+  const own = fakeButton();
+  own.dataset.labelLight = 'Hell';
+  own.dataset.labelDark = 'Dunkel';
+  initThemeToggle(own, () => {}, fakeDocument(), fakeWindow(false));
+  assert.equal(own.title, 'Hell');
+  own.click();
+  assert.equal(own.title, 'Dunkel');
+});
+
 test('applyChartTheme sets quiet defaults from the tokens', () => {
   const d = {
     font: {},
